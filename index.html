@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<!--
+  [수정 방법 안내]
+  1. 행사 정보(제목, 일시, 일정표, 분반 명단, 업무 분장 등)는 <script> 맨 위 EVENT 객체를 수정하세요.
+  2. GitHub Pages에 올릴 때는 이 파일 이름을 index.html로 저장소 루트에 업로드하세요.
+  3. 관리자 편집 화면에서 수정한 내용은 브라우저(localStorage)에 즉시 저장되며, 초기화 버튼으로 되돌릴 수 있습니다.
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>2026 고등학교 3학년 담당교사 대입역량강화 연수</title>
+  <meta name="description" content="강원진학지원센터 주관 2026 고등학교 3학년 담당교사 대입역량강화 연수 안내 및 분반·업무 분장 페이지">
+  <meta property="og:title" content="2026 고등학교 3학년 담당교사 대입역량강화 연수">
+  <meta property="og:description" content="일정표, 분반 검색, 오시는 길 및 운영진 업무 분장 안내">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237FD8D0'/%3E%3Cstop offset='50%25' stop-color='%23C9B8E8'/%3E%3Cstop offset='100%25' stop-color='%23F3C6D8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='28' fill='%23222'%3E연수%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --grad-1: #7FD8D0;
+      --grad-2: #C9B8E8;
+      --grad-3: #F3C6D8;
+      --accent: #6D5CE7;
+      --naver: #00C73C;
+      --bg: #F5F6F8;
+      --card: #FFFFFF;
+      --sub-card: #F3F4F6;
+      --text: #111827;
+      --text-muted: #4B5563;
+      --border: #E5E7EB;
+      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+      --radius: 18px;
+      --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --card: #1F2937;
+        --sub-card: #283344;
+        --text: #F9FAFB;
+        --text-muted: #D1D5DB;
+        --border: #374151;
+        --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    }
+    .app {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: 15px;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* 상단 유틸 바 */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .icon-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    /* 히어로 카드 */
+    .hero {
+      background: linear-gradient(135deg, var(--grad-1), var(--grad-2) 52%, var(--grad-3));
+      color: #111827;
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.72);
+      color: #111827;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 800;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .hero .subtitle {
+      margin: 0 0 16px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #1F2937;
+    }
+    .hero-info {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      row-gap: 8px;
+      column-gap: 10px;
+      background: rgba(255, 255, 255, 0.58);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+    .hero-info dt {
+      font-weight: 700;
+      color: #1F2937;
+    }
+    .hero-info dd {
+      margin: 0;
+      font-weight: 600;
+      color: #111827;
+    }
+    .hero-note {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #374151;
+      margin-top: 2px;
+    }
+
+    /* 요약 카드 */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 340px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .summary-card.wide {
+      grid-column: 1 / -1;
+    }
+    .summary-card h2 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .summary-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .phone-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      background: var(--naver);
+      color: #06210E;
+      font-weight: 800;
+      font-size: 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      margin-top: 4px;
+    }
+
+    /* 탭 바 */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    /* 패널 */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .panel[hidden] { display: none; }
+
+    /* 일차 이동 칩 */
+    .day-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+    .day-chip {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--sub-card);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 18px 0 10px;
+    }
+    .day-header:first-of-type { margin-top: 4px; }
+    .day-header h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .date-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sub-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* 일정 카드 */
+    .schedule-item {
+      background: var(--sub-card);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+    .time-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .time-pill {
+      display: inline-block;
+      background: #E9E2F8;
+      color: #2E1F6B;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .live-pill {
+      display: inline-block;
+      background: #EF4444;
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .schedule-title {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .schedule-sub {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .schedule-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      white-space: pre-line;
+    }
+    .map-card {
+      margin-top: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .map-place {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .naver-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      background: var(--naver);
+      color: #06210E;
+      font-size: 14.5px;
+      font-weight: 800;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+
+    /* 빈 상태 및 일반 목록 */
+    .empty-state {
+      text-align: center;
+      padding: 32px 12px;
+      color: var(--text-muted);
+    }
+    .empty-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .info-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 15px;
+    }
+
+    /* 분반 검색 */
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .text-input {
+      flex: 1;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .primary-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .secondary-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--sub-card);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .result-card {
+      background: var(--sub-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 8px;
+    }
+    .class-chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .class-summary {
+      background: var(--sub-card);
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    /* 업무 분장 (종목 카드 + 체크리스트) */
+    .duty-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 360px) {
+      .duty-grid { grid-template-columns: 1fr; }
+    }
+    .duty-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--sub-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .duty-card.selected {
+      border-color: var(--accent);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .duty-card h4 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .duty-card small {
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .doc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .checklist {
+      list-style: none;
+      margin: 10px 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 14.5px;
+    }
+    .checklist input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+    }
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    /* 모달(관리자 편집) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .field textarea {
+      width: 100%;
+      min-height: 180px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-tab {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--sub-card);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-tab.active {
+      background: var(--accent);
+      color: #FFF;
+      border-color: var(--accent);
+    }
+    .admin-section {
+      display: none;
+    }
+    .admin-section.active {
+      display: block;
+    }
+    .admin-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .admin-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .admin-card {
+      background: var(--sub-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .admin-card-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+    @media print {
+      .top-bar, .tab-bar, .day-chips, .action-row, .search-box, .no-print { display: none !important; }
+      body { background: #FFF; color: #000; padding: 0; }
+      .app { max-width: 100%; }
+      .panel { border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="top-bar no-print">
+      <a href="admin.html" class="icon-btn" style="text-decoration:none;" aria-label="관리자 콘솔(명단·분반·방배정) 열기">📊 관리자 콘솔</a>
+      <button type="button" class="icon-btn" id="openAdminBtn" aria-label="관리자 편집 화면 열기">⚙️ 편집</button>
+    </div>
+
+    <header class="hero" id="hero"></header>
+    <section class="cards-grid" id="summaryCards" aria-label="요약 안내"></section>
+
+    <nav class="tab-bar" role="tablist" aria-label="행사 안내 메뉴" id="tabList"></nav>
+    <div id="tabPanels"></div>
+  </main>
+
+  <!-- 관리자 편집 모달 -->
+  <div class="modal-backdrop" id="adminModal" hidden role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal">
+      <h2 id="adminTitle" style="margin:0 0 6px;font-size:18px;">⚙️ 연수 정보 편집</h2>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--text-muted);">
+        원하는 항목을 바로 수정하고 <strong>저장 및 적용</strong>을 누르면 화면에 즉시 반영됩니다.
+      </p>
+
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-atab="basic">기본 정보</button>
+        <button type="button" class="admin-tab" data-atab="cards">안내 카드</button>
+        <button type="button" class="admin-tab" data-atab="notice">안내사항</button>
+        <button type="button" class="admin-tab" data-atab="json">고급(JSON)</button>
+      </div>
+
+      <div class="admin-section active" id="asec-basic">
+        <div class="field">
+          <label for="edBadge">상단 배지(기관명)</label>
+          <input type="text" id="edBadge" class="admin-input">
+        </div>
+        <div class="field">
+          <label for="edTitle">연수 제목</label>
+          <input type="text" id="edTitle" class="admin-input">
+        </div>
+        <div class="field">
+          <label for="edSubtitle">부제목</label>
+          <input type="text" id="edSubtitle" class="admin-input">
+        </div>
+        <div class="field">
+          <label for="edStaffPw">업무 분장 비밀번호</label>
+          <input type="text" id="edStaffPw" class="admin-input">
+        </div>
+        <div id="edHeroInfoList"></div>
+      </div>
+
+      <div class="admin-section" id="asec-cards">
+        <p style="margin:0 0 8px;font-size:12.5px;color:var(--text-muted);">내용은 줄바꿈(Enter)으로 구분해서 입력하세요.</p>
+        <div id="edCardsList"></div>
+      </div>
+
+      <div class="admin-section" id="asec-notice">
+        <div class="field">
+          <label for="edNotices">안내사항 목록 (한 줄에 하나씩)</label>
+          <textarea id="edNotices" class="admin-textarea" style="min-height:160px;"></textarea>
+        </div>
+      </div>
+
+      <div class="admin-section" id="asec-json">
+        <p style="margin:0 0 8px;font-size:12.5px;color:var(--text-muted);">일정표, 분반 명단(200명), 업무 분장 등 전체 데이터를 직접 편집할 수 있습니다.</p>
+        <div class="field">
+          <label for="adminJson">전체 EVENT 데이터 (JSON)</label>
+          <textarea id="adminJson" style="min-height:220px;"></textarea>
+        </div>
+      </div>
+
+      <div class="action-row" style="margin-top:14px;">
+        <button type="button" class="primary-btn" id="saveAdminBtn">저장 및 적용</button>
+        <button type="button" class="secondary-btn" id="resetAdminBtn">원본 복원</button>
+        <button type="button" class="secondary-btn" id="closeAdminBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // [EVENT 객체] 다른 행사에 사용할 때는 이 객체 내용만 수정하면 됩니다.
+    // =========================================================================
+    const DEFAULT_EVENT = {
+      theme: {
+        grad1: "#7FD8D0",
+        grad2: "#C9B8E8",
+        grad3: "#F3C6D8",
+        accent: "#6D5CE7"
+      },
+      staffPassword: "2026",
+      hero: {
+        badge: "강원진학지원센터",
+        title: "2026 고등학교 3학년 담당교사 대입역량강화 연수",
+        subtitle: "2026 진학 결과 시사점과 2027 대입전형·학생부종합전형 지도 방안",
+        info: [
+          { label: "일시", value: "2026. 2. 23.(월) ~ 2. 25.(수)", note: "영동권역 2.23~2.24 / 영서권역 2.24~2.25" },
+          { label: "장소", value: "스카이베이 호텔(강릉)", note: "강원특별자치도 강릉시 해안로 476" },
+          { label: "대상", value: "고등학교 3학년 담당교사 (4개 분반 200명)", note: "진로진학팀 7명 운영 지원" }
+        ]
+      },
+      cards: [
+        {
+          title: "등록 및 방배정 안내",
+          lines: [
+            "영동권역: 2. 23.(월) 12:30 ~ 12:50 등록",
+            "영서권역: 2. 24.(화) 12:30 ~ 12:50 등록",
+            "방배정 및 키 배부: 16:10 ~ 16:40"
+          ],
+          phone: "",
+          wide: true
+        },
+        {
+          title: "준비물",
+          lines: ["개인 필기구", "학교별 진학지도 협의 자료"],
+          phone: "",
+          wide: false
+        },
+        {
+          title: "운영 문의",
+          lines: ["강원진학지원센터", "연수 담당자"],
+          phone: "010-0000-0000",
+          wide: false
+        }
+      ],
+      tabs: [
+        { id: "schedule", label: "일정표", items: [] },
+        { id: "classes", label: "분반 운영", items: [] },
+        {
+          id: "notice",
+          label: "안내사항",
+          items: [
+            "연수 복무: 2026. 2. 23.(월) 09:00 ~ 2. 25.(수) 18:00 관외출장",
+            "연수 운영 책자, 대입 진로·진학 우수 사례집 및 기념품(연필꽂이)이 현장에서 배부됩니다.",
+            "저녁 식사 후 19:10 ~ 21:10 지역 및 학교별 협의회가 진행됩니다."
+          ]
+        },
+        { id: "map", label: "오시는 길", items: [] },
+        { id: "staff", label: "업무 분장", items: [] },
+        { id: "contact", label: "문의", items: [] }
+      ],
+      schedule: [
+        {
+          day: 1,
+          date: "2. 23.(월) [영동권역]",
+          isoDate: "2026-02-23",
+          items: [
+            { time: "12:30 ~ 12:50 (20')", title: "등록 및 책자 배부", subtitle: "강원진학지원센터", desc: "참가자 등록 및 연수 자료 배부", map: { place: "스카이베이 호텔 강릉", url: "" } },
+            { time: "12:50 ~ 13:00 (10')", title: "여는 말씀", subtitle: "중등교육과", desc: "연수 안내 및 인사 말씀", map: null },
+            { time: "13:00 ~ 14:30 (90')", title: "2026학년도 진학 결과 시사점 & 2027학년도 대입전형 안내", subtitle: "강원진학지원센터 입시분석팀 / 전형분석팀", desc: "강사: 대성고 고준희, 춘천고 강성욱", map: null },
+            { time: "14:30 ~ 14:40 (10')", title: "소통의 시간", subtitle: "휴식 및 질의응답", desc: "", map: null },
+            { time: "14:40 ~ 16:10 (90')", title: "학생부종합전형 평가의 실제 및 지도 방안", subtitle: "전북진학지원센터", desc: "강사: 대입지원관 장한별", map: null },
+            { time: "16:10 ~ 16:40 (30')", title: "방배정 및 분반 안내", subtitle: "운영진 지원", desc: "객실 키 배부 및 분반 강의실 이동", map: null },
+            { time: "16:40 ~ 18:10 (90')", title: "분반 운영 (초년차 / 다년차)", subtitle: "신청에 따라 인원 조정", desc: "[1분반] 3학년 담임 한해 살이 (사대부고 윤상혁)\n[2분반] 계획, 수행, 기록을 잇는 탐구기반 진학지도 (강릉여고 이민호)\n[3분반] 진학상담 시작하기 (김화고 민경인)\n[4분반] 진학 상담 한걸음 더 들어가기 (춘천고 이민영)", map: null },
+            { time: "18:10 ~ 19:10 (60')", title: "저녁식사", subtitle: "호텔 내 지정 식당", desc: "", map: null },
+            { time: "19:10 ~ 21:10 (120')", title: "2026학년도 진학지도를 위한 지역 및 학교별 협의회", subtitle: "각급 학교", desc: "권역·학교별 분임 협의", map: null }
+          ]
+        },
+        {
+          day: 2,
+          date: "2. 24.(화) [영동 2일차]",
+          isoDate: "2026-02-24",
+          items: [
+            { time: "08:00 ~ 09:00 (60')", title: "조식 및 연수 준비", subtitle: "호텔 내 지정 식당", desc: "", map: null },
+            { time: "09:00 ~ 10:30 (90')", title: "2026학년도 대입 진학지도 사례공유", subtitle: "양양고 / 홍천고", desc: "강사: 양양고 이재호, 홍천고 김유순", map: null },
+            { time: "10:30 ~ 10:40 (10')", title: "소통의 시간", subtitle: "휴식 및 정리", desc: "", map: null },
+            { time: "10:40 ~ 12:10 (90')", title: "2026학년도 대입 결과로 바라보는 2027 대입 진학", subtitle: "서울과학기술대학교", desc: "강사: 입학사정관 정청교", map: null },
+            { time: "12:10 ~ 12:20 (10')", title: "닫는 말씀", subtitle: "중등교육과", desc: "영동권역 연수 종료 및 설문 안내", map: null }
+          ]
+        },
+        {
+          day: 3,
+          date: "2. 24.(화) ~ 2. 25.(수) [영서권역]",
+          isoDate: "2026-02-25",
+          items: [
+            { time: "2.24 12:30 ~ 21:10", title: "영서권역 1일차 전체 일정", subtitle: "강사 및 프로그램 동일", desc: "등록(12:30) → 여는 말씀(12:50) → 입시/전형 안내(13:00) → 학종 평가(14:40) → 방배정(16:10) → 분반 운영(16:40) → 저녁식사(18:10) → 지역·학교별 협의회(19:10)", map: { place: "스카이베이 호텔 강릉", url: "" } },
+            { time: "2.25 09:00 ~ 12:20", title: "영서권역 2일차 전체 일정", subtitle: "강사 및 프로그램 동일", desc: "조식(08:00) → 사례공유(09:00) → 소통의 시간(10:30) → 2027 대입 진학 특강(10:40) → 닫는 말씀(12:10)", map: null }
+          ]
+        }
+      ],
+      classes: [
+        { className: "1분반", topic: "3학년 담임 한해 살이 (사대부고 윤상혁)" },
+        { className: "2분반", topic: "계획, 수행, 기록을 잇는 탐구기반 진학지도 (강릉여고 이민호)" },
+        { className: "3분반", topic: "진학상담 시작하기 (김화고 민경인)" },
+        { className: "4분반", topic: "진학 상담 한걸음 더 들어가기 (춘천고 이민영)" }
+      ],
+      // 엑셀 파일에서 추출한 200명 전체 분반 명단
+      classMembers: [{"name": "강민재", "school": "다솜고등학교", "className": "1분반"}, {"name": "김도현", "school": "강남고등학교", "className": "1분반"}, {"name": "김서아", "school": "부산고등학교", "className": "1분반"}, {"name": "김지호", "school": "부산고등학교", "className": "1분반"}, {"name": "남유진", "school": "해솔고등학교", "className": "1분반"}, {"name": "노준서", "school": "중앙고등학교", "className": "1분반"}, {"name": "도현우", "school": "정선고등학교", "className": "1분반"}, {"name": "류하율", "school": "청주고등학교", "className": "1분반"}, {"name": "문지훈", "school": "춘천고등학교", "className": "1분반"}, {"name": "박건희", "school": "목동고등학교", "className": "1분반"}, {"name": "박소율", "school": "원주고등학교", "className": "1분반"}, {"name": "박재원", "school": "춘천고등학교", "className": "1분반"}, {"name": "배수빈", "school": "대구고등학교", "className": "1분반"}, {"name": "서지우", "school": "강릉고등학교", "className": "1분반"}, {"name": "서하준", "school": "수원고등학교", "className": "1분반"}, {"name": "성다은", "school": "제일고등학교", "className": "1분반"}, {"name": "손민석", "school": "서울고등학교", "className": "1분반"}, {"name": "송예나", "school": "청주고등학교", "className": "1분반"}, {"name": "신도윤", "school": "새빛고등학교", "className": "1분반"}, {"name": "신지유", "school": "다솜고등학교", "className": "1분반"}, {"name": "안서현", "school": "남산고등학교", "className": "1분반"}, {"name": "양준우", "school": "해솔고등학교", "className": "1분반"}, {"name": "엄지민", "school": "수원고등학교", "className": "1분반"}, {"name": "오시은", "school": "서울고등학교", "className": "1분반"}, {"name": "오준혁", "school": "대구고등학교", "className": "1분반"}, {"name": "우서아", "school": "강남고등학교", "className": "1분반"}, {"name": "원지호", "school": "솔빛고등학교", "className": "1분반"}, {"name": "유민준", "school": "평촌고등학교", "className": "1분반"}, {"name": "윤서우", "school": "동광고등학교", "className": "1분반"}, {"name": "윤채원", "school": "송파고등학교", "className": "1분반"}, {"name": "이도영", "school": "송파고등학교", "className": "1분반"}, {"name": "이서준", "school": "일산고등학교", "className": "1분반"}, {"name": "이수아", "school": "부산고등학교", "className": "1분반"}, {"name": "이우진", "school": "가온고등학교", "className": "1분반"}, {"name": "이윤지", "school": "서초고등학교", "className": "1분반"}, {"name": "이정우", "school": "새빛고등학교", "className": "1분반"}, {"name": "이지민", "school": "춘천고등학교", "className": "1분반"}, {"name": "이하은", "school": "울산고등학교", "className": "1분반"}, {"name": "임도현", "school": "남산고등학교", "className": "1분반"}, {"name": "장서연", "school": "남산고등학교", "className": "1분반"}, {"name": "전민서", "school": "인천고등학교", "className": "1분반"}, {"name": "정다인", "school": "은빛고등학교", "className": "1분반"}, {"name": "정수빈", "school": "원주고등학교", "className": "1분반"}, {"name": "정우성", "school": "북악고등학교", "className": "1분반"}, {"name": "조민지", "school": "한빛고등학교", "className": "1분반"}, {"name": "조하준", "school": "분당고등학교", "className": "1분반"}, {"name": "차은우", "school": "분당고등학교", "className": "1분반"}, {"name": "최서윤", "school": "인천고등학교", "className": "1분반"}, {"name": "최유나", "school": "노원고등학교", "className": "1분반"}, {"name": "한지호", "school": "새빛고등학교", "className": "1분반"}, {"name": "50", "school": "명", "className": "1분반"}, {"name": "고서연", "school": "평촌고등학교", "className": "2분반"}, {"name": "구자명", "school": "강릉고등학교", "className": "2분반"}, {"name": "권지우", "school": "춘천고등학교", "className": "2분반"}, {"name": "김다온", "school": "대구고등학교", "className": "2분반"}, {"name": "김민서", "school": "다솜고등학교", "className": "2분반"}, {"name": "김시아", "school": "노원고등학교", "className": "2분반"}, {"name": "김주원", "school": "부산고등학교", "className": "2분반"}, {"name": "김하윤", "school": "정선고등학교", "className": "2분반"}, {"name": "나수아", "school": "대구고등학교", "className": "2분반"}, {"name": "도지민", "school": "평촌고등학교", "className": "2분반"}, {"name": "마준혁", "school": "광주고등학교", "className": "2분반"}, {"name": "문예린", "school": "동광고등학교", "className": "2분반"}, {"name": "박민규", "school": "목동고등학교", "className": "2분반"}, {"name": "박연우", "school": "원주고등학교", "className": "2분반"}, {"name": "박지유", "school": "대전고등학교", "className": "2분반"}, {"name": "박현우", "school": "부산고등학교", "className": "2분반"}, {"name": "백지훈", "school": "광주고등학교", "className": "2분반"}, {"name": "서윤서", "school": "한빛고등학교", "className": "2분반"}, {"name": "성준호", "school": "원주고등학교", "className": "2분반"}, {"name": "손채은", "school": "중앙고등학교", "className": "2분반"}, {"name": "송다은", "school": "늘푸른고등학교", "className": "2분반"}, {"name": "신민재", "school": "푸른고등학교", "className": "2분반"}, {"name": "안유찬", "school": "광주고등학교", "className": "2분반"}, {"name": "양지우", "school": "해솔고등학교", "className": "2분반"}, {"name": "오승현", "school": "청주고등학교", "className": "2분반"}, {"name": "우도윤", "school": "노원고등학교", "className": "2분반"}, {"name": "유서연", "school": "대전고등학교", "className": "2분반"}, {"name": "유하람", "school": "은빛고등학교", "className": "2분반"}, {"name": "윤재민", "school": "대전고등학교", "className": "2분반"}, {"name": "이가온", "school": "중앙고등학교", "className": "2분반"}, {"name": "이나린", "school": "다솜고등학교", "className": "2분반"}, {"name": "이도진", "school": "인천고등학교", "className": "2분반"}, {"name": "이민지", "school": "대전고등학교", "className": "2분반"}, {"name": "이서진", "school": "울산고등학교", "className": "2분반"}, {"name": "이승준", "school": "동광고등학교", "className": "2분반"}, {"name": "이아린", "school": "춘천고등학교", "className": "2분반"}, {"name": "이예성", "school": "평촌고등학교", "className": "2분반"}, {"name": "이유진", "school": "북악고등학교", "className": "2분반"}, {"name": "이지성", "school": "춘천고등학교", "className": "2분반"}, {"name": "이하린", "school": "부산고등학교", "className": "2분반"}, {"name": "임채원", "school": "대전고등학교", "className": "2분반"}, {"name": "장민준", "school": "평촌고등학교", "className": "2분반"}, {"name": "전서아", "school": "노원고등학교", "className": "2분반"}, {"name": "정서윤", "school": "하늘고등학교", "className": "2분반"}, {"name": "정지호", "school": "남산고등학교", "className": "2분반"}, {"name": "조수현", "school": "서현고등학교", "className": "2분반"}, {"name": "주서준", "school": "서울고등학교", "className": "2분반"}, {"name": "최도윤", "school": "청운고등학교", "className": "2분반"}, {"name": "최지우", "school": "은빛고등학교", "className": "2분반"}, {"name": "한서현", "school": "정선고등학교", "className": "2분반"}, {"name": "50", "school": "명", "className": "2분반"}, {"name": "권도윤", "school": "인천고등학교", "className": "3분반"}, {"name": "길민서", "school": "광주고등학교", "className": "3분반"}, {"name": "김건우", "school": "대구고등학교", "className": "3분반"}, {"name": "김로아", "school": "분당고등학교", "className": "3분반"}, {"name": "김승우", "school": "하늘고등학교", "className": "3분반"}, {"name": "김예준", "school": "동광고등학교", "className": "3분반"}, {"name": "김채아", "school": "대구고등학교", "className": "3분반"}, {"name": "김태윤", "school": "인천고등학교", "className": "3분반"}, {"name": "남주혁", "school": "부산고등학교", "className": "3분반"}, {"name": "노하은", "school": "대구고등학교", "className": "3분반"}, {"name": "류성민", "school": "노원고등학교", "className": "3분반"}, {"name": "문도영", "school": "춘천고등학교", "className": "3분반"}, {"name": "박수현", "school": "청운고등학교", "className": "3분반"}, {"name": "박지민", "school": "남산고등학교", "className": "3분반"}, {"name": "박하린", "school": "강남고등학교", "className": "3분반"}, {"name": "배도현", "school": "인천고등학교", "className": "3분반"}, {"name": "서우진", "school": "해솔고등학교", "className": "3분반"}, {"name": "서지안", "school": "수원고등학교", "className": "3분반"}, {"name": "설하늘", "school": "부산고등학교", "className": "3분반"}, {"name": "송지훈", "school": "동광고등학교", "className": "3분반"}, {"name": "신서우", "school": "수원고등학교", "className": "3분반"}, {"name": "안지호", "school": "나래고등학교", "className": "3분반"}, {"name": "양서윤", "school": "노원고등학교", "className": "3분반"}, {"name": "오민서", "school": "대전고등학교", "className": "3분반"}, {"name": "오지유", "school": "가온고등학교", "className": "3분반"}, {"name": "유다온", "school": "서현고등학교", "className": "3분반"}, {"name": "유시우", "school": "대구고등학교", "className": "3분반"}, {"name": "윤도하", "school": "분당고등학교", "className": "3분반"}, {"name": "윤지아", "school": "해솔고등학교", "className": "3분반"}, {"name": "이결", "school": "하늘고등학교", "className": "3분반"}, {"name": "이다현", "school": "목동고등학교", "className": "3분반"}, {"name": "이라온", "school": "은빛고등학교", "className": "3분반"}, {"name": "이서율", "school": "수원고등학교", "className": "3분반"}, {"name": "이시현", "school": "서울고등학교", "className": "3분반"}, {"name": "이예원", "school": "새빛고등학교", "className": "3분반"}, {"name": "이유준", "school": "서울고등학교", "className": "3분반"}, {"name": "이은우", "school": "수원고등학교", "className": "3분반"}, {"name": "이주하", "school": "강릉고등학교", "className": "3분반"}, {"name": "이채민", "school": "울산고등학교", "className": "3분반"}, {"name": "이현준", "school": "새빛고등학교", "className": "3분반"}, {"name": "임서준", "school": "청주고등학교", "className": "3분반"}, {"name": "장유나", "school": "하늘고등학교", "className": "3분반"}, {"name": "전하윤", "school": "제일고등학교", "className": "3분반"}, {"name": "정시우", "school": "다솜고등학교", "className": "3분반"}, {"name": "정예진", "school": "청주고등학교", "className": "3분반"}, {"name": "조서연", "school": "청운고등학교", "className": "3분반"}, {"name": "주하율", "school": "울산고등학교", "className": "3분반"}, {"name": "최민지", "school": "서현고등학교", "className": "3분반"}, {"name": "최수아", "school": "송파고등학교", "className": "3분반"}, {"name": "한민준", "school": "은빛고등학교", "className": "3분반"}, {"name": "50", "school": "명", "className": "3분반"}, {"name": "김나은", "school": "서울고등학교", "className": "4분반"}, {"name": "남궁민", "school": "강남고등학교", "className": "4분반"}, {"name": "노시윤", "school": "강릉고등학교", "className": "4분반"}, {"name": "류지안", "school": "원주고등학교", "className": "4분반"}, {"name": "문채원", "school": "대구고등학교", "className": "4분반"}, {"name": "민서준", "school": "늘푸른고등학교", "className": "4분반"}, {"name": "박도하", "school": "울산고등학교", "className": "4분반"}, {"name": "박서윤", "school": "중앙고등학교", "className": "4분반"}, {"name": "박시우", "school": "대전고등학교", "className": "4분반"}, {"name": "박유나", "school": "강릉고등학교", "className": "4분반"}, {"name": "박준영", "school": "늘푸른고등학교", "className": "4분반"}, {"name": "백승현", "school": "정선고등학교", "className": "4분반"}, {"name": "서다인", "school": "부산고등학교", "className": "4분반"}, {"name": "서예슬", "school": "남산고등학교", "className": "4분반"}, {"name": "석민호", "school": "새빛고등학교", "className": "4분반"}, {"name": "손지아", "school": "목동고등학교", "className": "4분반"}, {"name": "송민재", "school": "별하고등학교", "className": "4분반"}, {"name": "송서현", "school": "늘푸른고등학교", "className": "4분반"}, {"name": "신유진", "school": "강릉고등학교", "className": "4분반"}, {"name": "신재민", "school": "북악고등학교", "className": "4분반"}, {"name": "안도연", "school": "부산고등학교", "className": "4분반"}, {"name": "양수빈", "school": "목동고등학교", "className": "4분반"}, {"name": "엄태양", "school": "일산고등학교", "className": "4분반"}, {"name": "오하준", "school": "은빛고등학교", "className": "4분반"}, {"name": "우지민", "school": "광주고등학교", "className": "4분반"}, {"name": "원서준", "school": "하늘고등학교", "className": "4분반"}, {"name": "유나은", "school": "일산고등학교", "className": "4분반"}, {"name": "윤서아", "school": "서울고등학교", "className": "4분반"}, {"name": "윤승우", "school": "해솔고등학교", "className": "4분반"}, {"name": "이나윤", "school": "일산고등학교", "className": "4분반"}, {"name": "이동건", "school": "가온고등학교", "className": "4분반"}, {"name": "이로운", "school": "푸른고등학교", "className": "4분반"}, {"name": "이민혁", "school": "송파고등학교", "className": "4분반"}, {"name": "이서하", "school": "송파고등학교", "className": "4분반"}, {"name": "이수민", "school": "한빛고등학교", "className": "4분반"}, {"name": "이아윤", "school": "한빛고등학교", "className": "4분반"}, {"name": "이연서", "school": "부산고등학교", "className": "4분반"}, {"name": "이지안", "school": "대전고등학교", "className": "4분반"}, {"name": "이하율", "school": "강남고등학교", "className": "4분반"}, {"name": "임수현", "school": "북악고등학교", "className": "4분반"}, {"name": "장도윤", "school": "수원고등학교", "className": "4분반"}, {"name": "전지우", "school": "강남고등학교", "className": "4분반"}, {"name": "정민재", "school": "다솜고등학교", "className": "4분반"}, {"name": "정서현", "school": "대구고등학교", "className": "4분반"}, {"name": "정지민", "school": "인천고등학교", "className": "4분반"}, {"name": "조유찬", "school": "원주고등학교", "className": "4분반"}, {"name": "차민서", "school": "청주고등학교", "className": "4분반"}, {"name": "최도하", "school": "별하고등학교", "className": "4분반"}, {"name": "최지안", "school": "은빛고등학교", "className": "4분반"}, {"name": "한유진", "school": "강릉고등학교", "className": "4분반"}, {"name": "50", "school": "명", "className": "4분반"}],
+      duties: [
+        {
+          id: "plan",
+          name: "계획 및 행정",
+          date: "2026-02-02 ~ 02-13",
+          venue: "강원진학지원센터",
+          links: [{ label: "연수 계획서 보기", url: "", type: "doc" }],
+          members: [
+            { name: "최의선", role: "총괄·행정", tasks: ["연수 계획 수립(내부결재) [2.2]", "연수 학교 알림 [2.4]", "신청자 확정 및 배치 [2.12]", "신청자 명단 학교 알림 [2.13]", "연수 명찰·등록부 준비"] },
+            { name: "홍정은", role: "신청·예산", tasks: ["특수분야 직무연수 신청 [2.11]", "신청자 명단 취합 [2.12]", "신청자 확정 및 배치 [2.12]", "연수 운영 예산 품의 [2.13]"] },
+            { name: "오새로미", role: "책자·배치", tasks: ["신청자 확정 및 배치 [2.12]", "연수 책자 취합 및 공유 [2.13]"] }
+          ]
+        },
+        {
+          id: "prep",
+          name: "사전 물품 준비",
+          date: "2026-02-19 ~ 02-20",
+          venue: "강원진학지원센터",
+          links: [{ label: "물품 체크리스트", url: "", type: "doc" }],
+          members: [
+            { name: "김혜원", role: "운영 준비", tasks: ["연수 운영 배부 책자(500부) 준비", "연수 운영 다과·기념품 준비 협의"] },
+            { name: "서광호", role: "운영 준비", tasks: ["사무용품 및 사례집(3박스) 준비", "연수장소 안내 프린트 확인"] },
+            { name: "오새로미", role: "운영 준비", tasks: ["2028 대입정보 설명회 자료(1박스) 준비"] },
+            { name: "홍정은", role: "운영 준비", tasks: ["연수 운영 다과 구입(1,000천원)"] },
+            { name: "김나현", role: "운영 준비", tasks: ["연수 기념품(연필꽂이) 준비"] },
+            { name: "유채연", role: "운영 준비", tasks: ["운영 물품 및 책자 포장 지원"] }
+          ]
+        },
+        {
+          id: "day1",
+          name: "1일차 현장 운영",
+          date: "2026-02-23",
+          venue: "스카이베이 강릉",
+          links: [{ label: "등록부 출력", url: "", type: "doc" }],
+          members: [
+            { name: "최의선", role: "진행 지원", tasks: ["연수 운영 준비", "연수 운영 및 지원(13:00~18:10)", "연수 분반 운영 준비(16:00~16:40)", "분반·협의회 운영 지원"] },
+            { name: "오새로미", role: "등록·분반", tasks: ["연수 등록 장소 준비(10:30~11:30)", "연수 등록 및 책자 배부(12:30~13:30)", "연수 운영 및 지원(13:00~18:10)", "분반 운영 준비(16:00~16:40)"] },
+            { name: "서광호", role: "등록·숙박", tasks: ["연수 등록 장소 준비(10:30~11:30)", "연수 등록 및 책자 배부(12:30~13:30)", "방배정 및 키 배부 준비(14:00~16:00)", "방배정 및 키 배부(16:00~16:40)"] },
+            { name: "김혜원", role: "등록·숙박", tasks: ["연수 운영 준비", "연수 등록 및 책자 배부(12:30~13:30)", "방배정 및 키 배부 준비(14:00~16:00)", "방배정 및 키 배부(16:00~16:40)"] },
+            { name: "홍정은", role: "다과·숙박", tasks: ["연수 운영 다과 준비", "연수 등록 및 책자 배부(12:30~13:30)", "방배정 및 키 배부(16:00~16:40)"] },
+            { name: "김나현", role: "다과·숙박", tasks: ["연수 운영 다과 준비", "연수 등록 및 책자 배부(12:30~13:30)", "방배정 및 키 배부(16:00~16:40)"] }
+          ]
+        },
+        {
+          id: "day2",
+          name: "2일차 현장 운영",
+          date: "2026-02-24",
+          venue: "스카이베이 강릉",
+          links: [{ label: "만족도 설문 링크", url: "", type: "doc" }],
+          members: [
+            { name: "최의선", role: "진행 지원", tasks: ["연수 운영 준비(08:00~09:00)", "연수 운영 및 지원(09:00~12:00)"] },
+            { name: "오새로미", role: "진행 지원", tasks: ["연수 등록 장소 준비(08:00~09:00)", "연수 운영 및 지원(09:00~12:00)"] },
+            { name: "서광호", role: "기념품·2일차", tasks: ["연수 등록 장소 준비(08:00~09:00)", "기념품 배부 준비(10:00~11:00)", "2일차 연수 운영 준비(11:00~11:30)"] },
+            { name: "홍정은", role: "다과·기념품", tasks: ["연수 운영 다과 준비", "기념품 배부 준비(10:00~11:00)", "2일차 연수 운영 준비(11:00~11:30)"] },
+            { name: "김나현", role: "다과·기념품", tasks: ["연수 운영 다과 준비", "기념품 배부 준비(10:00~11:00)", "2일차 연수 운영 준비(11:00~11:30)"] },
+            { name: "김혜원", role: "운영 준비", tasks: ["연수 운영 준비(08:00~09:00)"] }
+          ]
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "event_page_data_v1";
+    const DUTY_AUTH_KEY = "event_duty_auth_ok";
+    let EVENT = loadEventData();
+    let activeDutyId = EVENT.duties[0] ? EVENT.duties[0].id : "";
+
+    function loadEventData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_EVENT));
+    }
+
+    function applyTheme() {
+      const t = EVENT.theme || {};
+      const r = document.documentElement.style;
+      if (t.grad1) r.setProperty("--grad-1", t.grad1);
+      if (t.grad2) r.setProperty("--grad-2", t.grad2);
+      if (t.grad3) r.setProperty("--grad-3", t.grad3);
+      if (t.accent) r.setProperty("--accent", t.accent);
+    }
+
+    function el(tag, attrs = {}, text = "") {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "className") node.className = v;
+        else node.setAttribute(k, v);
+      }
+      if (text !== "") node.textContent = text;
+      return node;
+    }
+
+    function getNaverMapUrl(map) {
+      if (map.url && map.url.startsWith("https://")) return map.url;
+      return "https://map.naver.com/p/search/" + encodeURIComponent(map.place || "");
+    }
+
+    function isOngoing(isoDate, timeStr) {
+      if (!isoDate || !timeStr) return false;
+      const now = new Date();
+      const todayIso = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+      if (todayIso !== isoDate) return false;
+      const match = timeStr.match(/(\d{2}):(\d{2})\s*~\s*(\d{2}):(\d{2})/);
+      if (!match) return false;
+      const cur = now.getHours() * 60 + now.getMinutes();
+      const start = Number(match[1]) * 60 + Number(match[2]);
+      const end = Number(match[3]) * 60 + Number(match[4]);
+      return cur >= start && cur <= end;
+    }
+
+    function renderHero() {
+      const hero = document.getElementById("hero");
+      hero.textContent = "";
+      hero.appendChild(el("span", { className: "badge" }, EVENT.hero.badge));
+      hero.appendChild(el("h1", {}, EVENT.hero.title));
+      hero.appendChild(el("p", { className: "subtitle" }, EVENT.hero.subtitle));
+
+      const dl = el("dl", { className: "hero-info" });
+      EVENT.hero.info.forEach(item => {
+        dl.appendChild(el("dt", {}, item.label));
+        const dd = el("dd", {}, item.value);
+        if (item.note) dd.appendChild(el("span", { className: "hero-note" }, item.note));
+        dl.appendChild(dd);
+      });
+      hero.appendChild(dl);
+    }
+
+    function renderCards() {
+      const wrap = document.getElementById("summaryCards");
+      wrap.textContent = "";
+      EVENT.cards.forEach((c, idx) => {
+        const card = el("article", { className: "summary-card" + (c.wide || idx === 0 ? " wide" : "") });
+        const top = el("div");
+        top.appendChild(el("h2", {}, c.title));
+        (c.lines || []).forEach(line => top.appendChild(el("p", {}, line)));
+        card.appendChild(top);
+        if (c.phone) {
+          const tel = c.phone.replace(/[^0-9+]/g, "");
+          const btn = el("a", {
+            className: "phone-btn",
+            href: "tel:" + tel,
+            "aria-label": c.title + " " + c.phone + "로 전화하기"
+          }, "📞 전화하기");
+          card.appendChild(btn);
+        }
+        wrap.appendChild(card);
+      });
+    }
+
+    function renderTabs() {
+      const tabList = document.getElementById("tabList");
+      const tabPanels = document.getElementById("tabPanels");
+      tabList.textContent = "";
+      tabPanels.textContent = "";
+
+      EVENT.tabs.forEach((tab, idx) => {
+        const btn = el("button", {
+          type: "button",
+          className: "tab-btn",
+          role: "tab",
+          id: "tab-" + tab.id,
+          "aria-controls": "panel-" + tab.id,
+          "aria-selected": idx === 0 ? "true" : "false",
+          tabindex: idx === 0 ? "0" : "-1"
+        }, tab.label);
+        btn.addEventListener("click", () => activateTab(tab.id, true));
+        btn.addEventListener("keydown", (e) => handleTabKeydown(e, idx));
+        tabList.appendChild(btn);
+
+        const panel = el("section", {
+          className: "panel",
+          role: "tabpanel",
+          id: "panel-" + tab.id,
+          "aria-labelledby": "tab-" + tab.id
+        });
+        if (idx !== 0) panel.hidden = true;
+
+        if (tab.id === "schedule") renderSchedulePanel(panel);
+        else if (tab.id === "classes") renderClassesPanel(panel);
+        else if (tab.id === "map") renderMapPanel(panel);
+        else if (tab.id === "staff") renderStaffPanel(panel);
+        else renderGenericPanel(panel, tab);
+
+        tabPanels.appendChild(panel);
+      });
+
+      const hashId = location.hash.replace("#", "");
+      if (hashId && EVENT.tabs.some(t => t.id === hashId)) {
+        activateTab(hashId, false);
+      }
+    }
+
+    function handleTabKeydown(e, idx) {
+      const max = EVENT.tabs.length - 1;
+      let next = idx;
+      if (e.key === "ArrowRight") next = idx >= max ? 0 : idx + 1;
+      else if (e.key === "ArrowLeft") next = idx <= 0 ? max : idx - 1;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = max;
+      else return;
+      e.preventDefault();
+      const targetTab = EVENT.tabs[next];
+      activateTab(targetTab.id, true);
+      document.getElementById("tab-" + targetTab.id).focus();
+    }
+
+    function activateTab(tabId, updateHash) {
+      EVENT.tabs.forEach(t => {
+        const isActive = t.id === tabId;
+        const btn = document.getElementById("tab-" + t.id);
+        const panel = document.getElementById("panel-" + t.id);
+        if (btn) {
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+          btn.setAttribute("tabindex", isActive ? "0" : "-1");
+          if (isActive) btn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+        }
+        if (panel) panel.hidden = !isActive;
+      });
+      if (updateHash) history.replaceState(null, "", "#" + tabId);
+    }
+
+    function renderSchedulePanel(panel) {
+      if (EVENT.schedule.length > 1) {
+        const chips = el("div", { className: "day-chips" });
+        EVENT.schedule.forEach(d => {
+          const c = el("button", { type: "button", className: "day-chip" }, d.day + "일차");
+          c.addEventListener("click", () => {
+            const target = document.getElementById("day-sec-" + d.day);
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          chips.appendChild(c);
+        });
+        panel.appendChild(chips);
+      }
+
+      EVENT.schedule.forEach(d => {
+        const hdr = el("div", { className: "day-header", id: "day-sec-" + d.day });
+        hdr.appendChild(el("h3", {}, d.day + "일차 일정"));
+        hdr.appendChild(el("span", { className: "date-pill" }, d.date));
+        panel.appendChild(hdr);
+
+        d.items.forEach(item => {
+          const card = el("article", { className: "schedule-item" });
+          const timeRow = el("div", { className: "time-row" });
+          timeRow.appendChild(el("span", { className: "time-pill" }, item.time));
+          if (isOngoing(d.isoDate, item.time)) {
+            timeRow.appendChild(el("span", { className: "live-pill" }, "진행 중"));
+          }
+          card.appendChild(timeRow);
+          card.appendChild(el("h4", { className: "schedule-title" }, item.title));
+          if (item.subtitle) card.appendChild(el("p", { className: "schedule-sub" }, item.subtitle));
+          if (item.desc) card.appendChild(el("p", { className: "schedule-desc" }, item.desc));
+          if (item.map && item.map.place) {
+            const mCard = el("div", { className: "map-card" });
+            mCard.appendChild(el("p", { className: "map-place" }, "📍 " + item.map.place));
+            const link = el("a", {
+              className: "naver-btn",
+              href: getNaverMapUrl(item.map),
+              target: "_blank",
+              rel: "noopener",
+              "aria-label": item.map.place + " 네이버 지도에서 보기"
+            }, "네이버 지도에서 보기");
+            mCard.appendChild(link);
+            card.appendChild(mCard);
+          }
+          panel.appendChild(card);
+        });
+      });
+    }
+
+    function renderClassesPanel(panel) {
+      panel.appendChild(el("h3", { style: "margin:0 0 6px;font-size:16px;" }, "내 분반 찾기 (전체 " + EVENT.classMembers.length + "명)"));
+      panel.appendChild(el("p", { style: "margin:0 0 12px;font-size:13.5px;color:var(--text-muted);" },
+        "본인 이름을 입력하면 배정된 분반과 강의 주제가 즉시 표시됩니다."));
+
+      const box = el("div", { className: "search-box" });
+      const input = el("input", {
+        type: "search",
+        className: "text-input",
+        id: "classSearchInput",
+        placeholder: "이름 입력 (예: 김철수)",
+        "aria-label": "분반 검색할 이름 입력"
+      });
+      const btn = el("button", { type: "button", className: "primary-btn" }, "검색");
+      box.appendChild(input);
+      box.appendChild(btn);
+      panel.appendChild(box);
+
+      const resultArea = el("div", { id: "classSearchResult", "aria-live": "polite" });
+      panel.appendChild(resultArea);
+
+      const doSearch = () => {
+        const q = input.value.trim();
+        resultArea.textContent = "";
+        if (!q) {
+          resultArea.appendChild(el("p", { style: "font-size:14px;color:var(--text-muted);" }, "이름을 입력해 주세요."));
+          return;
+        }
+        const matches = EVENT.classMembers.filter(m => m.name.includes(q));
+        if (matches.length === 0) {
+          resultArea.appendChild(el("div", { className: "result-card" }, "일치하는 명단이 없습니다."));
+          return;
+        }
+        matches.forEach(m => {
+          const info = EVENT.classes.find(c => c.className === m.className);
+          const card = el("div", { className: "result-card" });
+          card.appendChild(el("strong", { style: "font-size:16px;" }, m.name + " (" + m.school + ") → " + m.className));
+          if (info) card.appendChild(el("p", { style: "margin:4px 0 0;font-size:14px;color:var(--accent);" }, info.topic));
+          resultArea.appendChild(card);
+        });
+      };
+
+      input.addEventListener("input", doSearch);
+      btn.addEventListener("click", doSearch);
+
+      const grid = el("div", { className: "class-chips" });
+      EVENT.classes.forEach(c => {
+        const boxItem = el("div", { className: "class-summary" });
+        boxItem.appendChild(el("strong", {}, c.className));
+        boxItem.appendChild(el("p", { style: "margin:4px 0 0;color:var(--text-muted);" }, c.topic));
+        grid.appendChild(boxItem);
+      });
+      panel.appendChild(grid);
+    }
+
+    function renderMapPanel(panel) {
+      const mCard = el("div", { className: "map-card", style: "margin-top:0;" });
+      mCard.appendChild(el("p", { className: "map-place" }, "📍 스카이베이 호텔 강릉"));
+      mCard.appendChild(el("p", { style: "margin:0 0 10px;font-size:14px;color:var(--text-muted);" }, "강원특별자치도 강릉시 해안로 476"));
+      mCard.appendChild(el("a", {
+        className: "naver-btn",
+        href: getNaverMapUrl({ place: "스카이베이 호텔 강릉", url: "" }),
+        target: "_blank",
+        rel: "noopener"
+      }, "네이버 지도에서 보기"));
+      panel.appendChild(mCard);
+    }
+
+    function renderGenericPanel(panel, tab) {
+      if (!tab.items || tab.items.length === 0) {
+        const empty = el("div", { className: "empty-state" });
+        empty.appendChild(el("div", { className: "empty-icon", "aria-hidden": "true" }, "📋"));
+        empty.appendChild(el("p", { style: "margin:0;font-weight:600;" }, "곧 안내될 예정입니다."));
+        panel.appendChild(empty);
+        return;
+      }
+      const ul = el("ul", { className: "info-list" });
+      tab.items.forEach(item => ul.appendChild(el("li", {}, item)));
+      panel.appendChild(ul);
+    }
+
+    function renderStaffPanel(panel) {
+      const isAuthed = sessionStorage.getItem(DUTY_AUTH_KEY) === "1";
+      if (!isAuthed) {
+        panel.appendChild(el("h3", { style: "margin:0 0 6px;font-size:16px;" }, "🔒 업무 분장 (운영진 전용)"));
+        panel.appendChild(el("p", { style: "margin:0 0 12px;font-size:14px;color:var(--text-muted);" }, "공유받은 비밀번호를 입력해 주세요."));
+        const box = el("div", { className: "search-box" });
+        const pwInput = el("input", { type: "password", className: "text-input", placeholder: "비밀번호 입력", "aria-label": "업무 분장 비밀번호" });
+        const pwBtn = el("button", { type: "button", className: "primary-btn" }, "입장");
+        box.appendChild(pwInput);
+        box.appendChild(pwBtn);
+        panel.appendChild(box);
+        const msg = el("p", { style: "font-size:13.5px;color:#EF4444;margin:4px 0 0;" });
+        panel.appendChild(msg);
+
+        const tryLogin = () => {
+          if (pwInput.value === String(EVENT.staffPassword || "2026")) {
+            sessionStorage.setItem(DUTY_AUTH_KEY, "1");
+            panel.textContent = "";
+            renderStaffPanel(panel);
+          } else {
+            msg.textContent = "비밀번호가 올바르지 않습니다.";
+          }
+        };
+        pwBtn.addEventListener("click", tryLogin);
+        pwInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tryLogin(); });
+        return;
+      }
+
+      panel.appendChild(el("h3", { style: "margin:0 0 6px;font-size:16px;" }, "업무 분장 체크리스트"));
+      panel.appendChild(el("p", { style: "margin:0 0 12px;font-size:13.5px;color:var(--text-muted);" }, "종목(일정 단계)을 선택하고 이름을 입력하면 할 일이 표시됩니다."));
+
+      const grid = el("div", { className: "duty-grid" });
+      EVENT.duties.forEach(d => {
+        const card = el("div", {
+          className: "duty-card" + (d.id === activeDutyId ? " selected" : ""),
+          role: "button",
+          tabindex: "0"
+        });
+        card.appendChild(el("h4", {}, d.name));
+        card.appendChild(el("small", {}, d.date + " · " + d.venue));
+
+        const linksRow = el("div", { className: "link-row" });
+        (d.links || []).forEach(lk => {
+          if (!lk.url) return;
+          const a = el("a", { className: "doc-link", href: lk.url, target: "_blank", rel: "noopener noreferrer" }, "🔗 " + lk.label);
+          a.addEventListener("click", e => e.stopPropagation());
+          linksRow.appendChild(a);
+        });
+        if (linksRow.childNodes.length > 0) card.appendChild(linksRow);
+
+        const selectCard = () => {
+          activeDutyId = d.id;
+          panel.textContent = "";
+          renderStaffPanel(panel);
+        };
+        card.addEventListener("click", selectCard);
+        card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectCard(); } });
+        grid.appendChild(card);
+      });
+      panel.appendChild(grid);
+
+      const sBox = el("div", { className: "search-box" });
+      const nameInput = el("input", { type: "text", className: "text-input", placeholder: "담당자 이름 (예: 김철수, 이영희)", "aria-label": "담당자 이름 입력" });
+      const findBtn = el("button", { type: "button", className: "primary-btn" }, "조회");
+      sBox.appendChild(nameInput);
+      sBox.appendChild(findBtn);
+      panel.appendChild(sBox);
+
+      const out = el("div", { id: "dutyResult" });
+      panel.appendChild(out);
+
+      const renderDutyOverview = () => {
+        const duty = EVENT.duties.find(d => d.id === activeDutyId);
+        if (!duty) return;
+        const overview = el("div", { className: "result-card", style: "margin-top:10px;" });
+        overview.appendChild(el("h4", { style: "margin:0 0 8px;font-size:15.5px;color:var(--accent);" }, "📌 " + duty.name + " 전체 업무 및 담당자"));
+        overview.appendChild(el("p", { style: "margin:0 0 10px;font-size:13px;color:var(--text-muted);" }, duty.date + " · " + duty.venue));
+
+        (duty.members || []).forEach(m => {
+          const mBox = el("div", { style: "background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;" });
+          mBox.appendChild(el("strong", { style: "font-size:14.5px;display:block;margin-bottom:4px;" }, m.name + " (" + m.role + ")"));
+          const tList = el("ul", { style: "margin:0;padding-left:18px;font-size:13.5px;color:var(--text-muted);line-height:1.5;" });
+          (m.tasks || []).forEach(t => tList.appendChild(el("li", {}, t)));
+          mBox.appendChild(tList);
+          overview.appendChild(mBox);
+        });
+        out.appendChild(overview);
+      };
+
+      const renderTasks = () => {
+        const name = nameInput.value.trim();
+        out.textContent = "";
+        if (!name) {
+          renderDutyOverview();
+          return;
+        }
+
+        // 전체 일정(모든 종목)에서 해당 담당자의 할 일 수집
+        const matchedDuties = [];
+        EVENT.duties.forEach(d => {
+          const member = (d.members || []).find(m => m.name === name);
+          if (member) matchedDuties.push({ duty: d, member });
+        });
+
+        if (matchedDuties.length === 0) {
+          out.appendChild(el("div", { className: "result-card" }, "전체 일정에서 '" + name + "' 담당자 항목을 찾을 수 없습니다."));
+          return;
+        }
+
+        out.appendChild(el("p", { style: "margin:8px 0 6px;font-size:15.5px;font-weight:800;color:var(--accent);" },
+          "👤 " + name + " 담당자 전체 일정 할 일 (" + matchedDuties.length + "개 단계)"));
+
+        const allStateKeys = [];
+
+        matchedDuties.forEach(({ duty, member }) => {
+          const section = el("div", { className: "result-card", style: "margin-top:8px;" });
+          section.appendChild(el("h4", { style: "margin:0 0 4px;font-size:15px;font-weight:800;" }, duty.name));
+          section.appendChild(el("p", { style: "margin:0 0 8px;font-size:12.5px;color:var(--text-muted);" },
+            duty.date + " · " + duty.venue + " · " + member.role));
+
+          const topLinks = el("div", { className: "link-row", style: "margin-bottom:8px;" });
+          (duty.links || []).forEach(lk => {
+            if (!lk.url) return;
+            topLinks.appendChild(el("a", { className: "doc-link", href: lk.url, target: "_blank", rel: "noopener noreferrer" }, "🔗 " + lk.label));
+          });
+          if (topLinks.childNodes.length > 0) section.appendChild(topLinks);
+
+          const stateKey = "duty_check_" + duty.id + "_" + member.name;
+          allStateKeys.push(stateKey);
+          let savedState = {};
+          try { savedState = JSON.parse(localStorage.getItem(stateKey) || "{}"); } catch (e) {}
+
+          const ul = el("ul", { className: "checklist" });
+          member.tasks.forEach((task, i) => {
+            const li = el("li");
+            const label = el("label");
+            const cb = el("input", { type: "checkbox" });
+            cb.checked = !!savedState[i];
+            cb.addEventListener("change", () => {
+              savedState[i] = cb.checked;
+              localStorage.setItem(stateKey, JSON.stringify(savedState));
+            });
+            label.appendChild(cb);
+            label.appendChild(el("span", {}, task));
+            li.appendChild(label);
+            ul.appendChild(li);
+          });
+          section.appendChild(ul);
+          out.appendChild(section);
+        });
+
+        const actions = el("div", { className: "action-row" });
+        const printBtn = el("button", { type: "button", className: "secondary-btn" }, "🖨 인쇄");
+        printBtn.addEventListener("click", () => window.print());
+        const resetBtn = el("button", { type: "button", className: "secondary-btn" }, "전체 체크 초기화");
+        resetBtn.addEventListener("click", () => {
+          allStateKeys.forEach(k => localStorage.removeItem(k));
+          renderTasks();
+        });
+        actions.appendChild(printBtn);
+        actions.appendChild(resetBtn);
+        out.appendChild(actions);
+      };
+
+      findBtn.addEventListener("click", renderTasks);
+      nameInput.addEventListener("keydown", e => { if (e.key === "Enter") renderTasks(); });
+      renderDutyOverview();
+    }
+
+    function initAdmin() {
+      const modal = document.getElementById("adminModal");
+      const area = document.getElementById("adminJson");
+      const tabBtns = modal.querySelectorAll(".admin-tab");
+      const sections = modal.querySelectorAll(".admin-section");
+      let currentAdminTab = "basic";
+
+      const switchAdminTab = (tabName) => {
+        currentAdminTab = tabName;
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.atab === tabName));
+        sections.forEach(s => s.classList.toggle("active", s.id === "asec-" + tabName));
+        if (tabName === "json") {
+          area.value = JSON.stringify(EVENT, null, 2);
+        }
+      };
+
+      tabBtns.forEach(b => b.addEventListener("click", () => switchAdminTab(b.dataset.atab)));
+
+      const fillForm = () => {
+        document.getElementById("edBadge").value = EVENT.hero.badge || "";
+        document.getElementById("edTitle").value = EVENT.hero.title || "";
+        document.getElementById("edSubtitle").value = EVENT.hero.subtitle || "";
+        document.getElementById("edStaffPw").value = EVENT.staffPassword || "2026";
+
+        const infoList = document.getElementById("edHeroInfoList");
+        infoList.textContent = "";
+        (EVENT.hero.info || []).forEach((info, i) => {
+          const card = el("div", { className: "admin-card" });
+          card.appendChild(el("div", { className: "admin-card-title" }, info.label + " 정보"));
+          const vInput = el("input", { type: "text", className: "admin-input", id: "edInfoVal-" + i, placeholder: "내용" });
+          vInput.value = info.value || "";
+          const nInput = el("input", { type: "text", className: "admin-input", id: "edInfoNote-" + i, placeholder: "보조 설명", style: "margin-top:6px;" });
+          nInput.value = info.note || "";
+          card.appendChild(vInput);
+          card.appendChild(nInput);
+          infoList.appendChild(card);
+        });
+
+        const cardsList = document.getElementById("edCardsList");
+        cardsList.textContent = "";
+        (EVENT.cards || []).forEach((c, i) => {
+          const card = el("div", { className: "admin-card" });
+          card.appendChild(el("div", { className: "admin-card-title" }, "카드 " + (i + 1)));
+          const tInput = el("input", { type: "text", className: "admin-input", id: "edCardTitle-" + i, placeholder: "제목" });
+          tInput.value = c.title || "";
+          const lArea = el("textarea", { className: "admin-textarea", id: "edCardLines-" + i, placeholder: "내용 (줄바꿈으로 구분)", style: "margin-top:6px;" });
+          lArea.value = (c.lines || []).join("\n");
+          const pInput = el("input", { type: "text", className: "admin-input", id: "edCardPhone-" + i, placeholder: "전화번호 (선택, 예: 010-0000-0000)", style: "margin-top:6px;" });
+          pInput.value = c.phone || "";
+          card.appendChild(tInput);
+          card.appendChild(lArea);
+          card.appendChild(pInput);
+          cardsList.appendChild(card);
+        });
+
+        const noticeTab = (EVENT.tabs || []).find(t => t.id === "notice");
+        document.getElementById("edNotices").value = noticeTab ? (noticeTab.items || []).join("\n") : "";
+        area.value = JSON.stringify(EVENT, null, 2);
+      };
+
+      document.getElementById("openAdminBtn").addEventListener("click", () => {
+        fillForm();
+        switchAdminTab("basic");
+        modal.hidden = false;
+      });
+      document.getElementById("closeAdminBtn").addEventListener("click", () => { modal.hidden = true; });
+
+      document.getElementById("saveAdminBtn").addEventListener("click", () => {
+        if (currentAdminTab === "json") {
+          try {
+            EVENT = JSON.parse(area.value);
+          } catch (err) {
+            alert("JSON 형식 오류입니다: " + err.message);
+            return;
+          }
+        } else {
+          EVENT.hero.badge = document.getElementById("edBadge").value.trim();
+          EVENT.hero.title = document.getElementById("edTitle").value.trim();
+          EVENT.hero.subtitle = document.getElementById("edSubtitle").value.trim();
+          EVENT.staffPassword = document.getElementById("edStaffPw").value.trim() || "2026";
+
+          (EVENT.hero.info || []).forEach((info, i) => {
+            const vEl = document.getElementById("edInfoVal-" + i);
+            const nEl = document.getElementById("edInfoNote-" + i);
+            if (vEl) info.value = vEl.value.trim();
+            if (nEl) info.note = nEl.value.trim();
+          });
+
+          (EVENT.cards || []).forEach((c, i) => {
+            const tEl = document.getElementById("edCardTitle-" + i);
+            const lEl = document.getElementById("edCardLines-" + i);
+            const pEl = document.getElementById("edCardPhone-" + i);
+            if (tEl) c.title = tEl.value.trim();
+            if (lEl) c.lines = lEl.value.split("\n").map(s => s.trim()).filter(Boolean);
+            if (pEl) c.phone = pEl.value.trim();
+          });
+
+          const noticeTab = (EVENT.tabs || []).find(t => t.id === "notice");
+          if (noticeTab) {
+            noticeTab.items = document.getElementById("edNotices").value.split("\n").map(s => s.trim()).filter(Boolean);
+          }
+        }
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(EVENT));
+        saveConfigToSheet(EVENT);
+        modal.hidden = true;
+        renderAll();
+      });
+
+      document.getElementById("resetAdminBtn").addEventListener("click", () => {
+        if (!confirm("모든 수정 내용을 원본 상태로 되돌릴까요?")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        EVENT = JSON.parse(JSON.stringify(DEFAULT_EVENT));
+        fillForm();
+        renderAll();
+      });
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderHero();
+      renderCards();
+      renderTabs();
+    }
+
+
+    // === Google Sheets 실시간 연동 ===
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwNUxdW3efO4gjj503zVk2M_b_czw6k1VXv8p0Em4QrsPlIPEp8GTvRxNotY_d64dStKA/exec";
+
+    async function loadFromSheet() {
+      try {
+        const res = await fetch(SHEET_API_URL + "?action=all&t=" + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        let updated = false;
+        if (data.config && data.config.event) {
+          EVENT = data.config.event;
+          updated = true;
+        }
+        if (Array.isArray(data.members) && data.members.length > 0) {
+          EVENT.classMembers = data.members.map(m => ({
+            name: m.name,
+            school: m.school,
+            className: m.className
+          }));
+          updated = true;
+        }
+        if (updated) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(EVENT));
+          renderAll();
+        }
+      } catch (e) {
+        console.warn("Google Sheets 불러오기 실패(로컬 데이터 사용):", e);
+      }
+    }
+
+    async function saveConfigToSheet(evData) {
+      try {
+        await fetch(SHEET_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ type: "config", data: evData })
+        });
+      } catch (e) {
+        console.warn("Google Sheets 저장 실패:", e);
+      }
+    }
+
+    initAdmin();
+    renderAll();
+    loadFromSheet();
+  </script>
+</body>
+</html>
