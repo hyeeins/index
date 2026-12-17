@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<!--
+  수정 방법 1) 아래 <script> 맨 위 EVENT 객체의 값만 바꾸면 화면 전체가 다시 그려집니다(빈 값 ''은 "추후 안내"/빈 상태로 표시).
+  수정 방법 2) 공유 미리보기 문구는 <head>의 <title>, description, og:title, og:description 4곳을 EVENT와 같게 고쳐 주세요.
+  수정 방법 3) 저장소 루트에 이 index.html 하나만 올리고 Settings > Pages에서 배포하면 https://아이디.github.io/저장소명/ 에서 열립니다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>2026 고등학교 3학년 담당교사 대입역량강화 연수</title>
+<meta name="description" content="2026. 2. 23.(월) ~ 2. 25.(수) 권역별 1박 2일 · 스카이베이(강릉) · 일정표·분반 안내">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 고등학교 3학년 담당교사 대입역량강화 연수">
+<meta property="og:description" content="2026. 2. 23.(월) ~ 2. 25.(수) 권역별 1박 2일 · 스카이베이(강릉) · 일정표·분반 안내">
+<meta name="theme-color" content="#F5F6F8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237FD8D0'/%3E%3Cstop offset='.5' stop-color='%23C9B8E8'/%3E%3Cstop offset='1' stop-color='%23F3C6D8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='16' y='18' width='32' height='30' rx='5' fill='%23fff'/%3E%3Crect x='16' y='18' width='32' height='8' rx='3' fill='%235B3FA0'/%3E%3C/svg%3E">
+<style>
+:root{
+  --grad-1:#7FD8D0; --grad-2:#C9B8E8; --grad-3:#F3C6D8; --accent:#5B3FA0;
+  --bg:#F5F6F8; --card:#FFFFFF; --text:#1B1F24; --sub:#4A5260; --muted:#F0F1F4; --line:#E3E6EB;
+  --pill:#E9E1F7; --pill-text:#3E2A73; --green:#00C73C; --green-text:#04230F;
+  --shadow:0 2px 12px rgba(20,30,50,.07);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#121417; --card:#1C1F24; --text:#ECEEF1; --sub:#BAC0CA; --muted:#262A31; --line:#363B45;
+    --pill:#3A2F55; --pill-text:#EFE8FF; --accent:#CDBDF0; --shadow:0 2px 12px rgba(0,0,0,.45); }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:Pretendard,"Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:480px;margin:0 auto;
+  padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+.wrap>*+*{margin-top:16px}
+/* ① 히어로 */
+.hero{background:linear-gradient(135deg,var(--grad-1),var(--grad-2) 55%,var(--grad-3));color:#1B1F24;border-radius:20px;padding:22px 20px;box-shadow:var(--shadow)}
+.badge{display:inline-block;background:rgba(255,255,255,.62);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700;margin-bottom:12px}
+.hero h1{font-size:24px;line-height:1.35;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.subtitle{margin-top:6px;font-size:16px;font-weight:600}
+.info{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin-top:16px;background:rgba(255,255,255,.55);border-radius:16px;padding:14px}
+.info dt{font-weight:800;font-size:15px;white-space:nowrap}
+.info dd{font-size:15px;font-weight:600;min-width:0}
+.info .note{display:block;font-size:15px;font-weight:500;color:#2F3540}
+.placeholder{color:var(--sub);font-style:normal}
+.hero .placeholder{color:#3A404B}
+/* ② 요약 카드 */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
+.card.wide{grid-column:1/-1}
+.card h2{font-size:16px;font-weight:800;margin-bottom:6px}
+.card p{font-size:15px;color:var(--sub)}
+.card p.strong{color:var(--text);font-weight:600}
+.btn-call{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 16px;margin-top:12px;border-radius:999px;background:var(--green);color:var(--green-text);font-size:15px;font-weight:800;text-decoration:none}
+.card .spacer{flex:1}
+@media (max-width:359px){.cards{grid-template-columns:1fr}}
+/* ③ 탭 */
+.tabs{position:relative;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:5px;background:var(--muted);border-radius:999px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--sub);font:inherit;font-size:15px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tab[aria-selected="true"]{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.panel{background:var(--card);border-radius:20px;padding:18px 16px;box-shadow:var(--shadow);animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* ④ 일정 */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.day+.day{margin-top:24px}
+.day{scroll-margin-top:12px}
+.day-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.day-head h3{font-size:18px;font-weight:800}
+.date-pill{background:var(--muted);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700;color:var(--text)}
+.items>li+li{margin-top:10px}
+.item{background:var(--muted);border-radius:16px;padding:14px}
+.item.is-now{outline:2px solid var(--accent)}
+.time{display:inline-block;background:var(--pill);color:var(--pill-text);border-radius:999px;padding:3px 12px;font-size:15px;font-weight:700}
+.now{display:inline-block;margin-left:6px;background:var(--accent);color:var(--card);border-radius:999px;padding:3px 10px;font-size:15px;font-weight:800}
+.item h4{margin:8px 0 0;font-size:17px;font-weight:800;line-height:1.45}
+.item .sub{margin-top:2px;font-size:15px;font-weight:600;color:var(--text)}
+.item .desc{margin-top:4px;font-size:15px;color:var(--sub);white-space:pre-line}
+.map{background:var(--card);border-radius:14px;padding:12px;margin-top:10px}
+.map p{font-size:15px;font-weight:700;margin-bottom:8px}
+.btn-map{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border-radius:12px;background:var(--green);color:var(--green-text);font-size:15px;font-weight:800;text-decoration:none}
+/* ⑤ 기타 탭 */
+.list>li{background:var(--muted);border-radius:16px;padding:14px;font-size:15px}
+.list>li+li{margin-top:10px}
+.list strong{display:block;font-size:16px;margin-bottom:2px}
+.empty{text-align:center;padding:36px 12px;color:var(--sub);font-size:15px}
+.empty .icon{display:block;font-size:36px;margin-bottom:8px}
+.btn-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:10px;border-radius:12px;background:var(--accent);color:var(--card);font-size:15px;font-weight:800;text-decoration:none}
+/* ⑥ 분반 명단 */
+.r-intro{font-size:15px;color:var(--sub);margin-bottom:12px}
+.search{display:flex;gap:8px}
+.search label{display:block}
+.search input{flex:1 1 auto;min-width:0;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-size:16px}
+.search button{flex:0 0 auto;min-height:44px;min-width:64px;padding:0 16px;border:0;border-radius:12px;background:var(--accent);color:var(--card);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.r-label{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+.result{margin-top:12px}
+.result:empty{display:none}
+.hit{background:var(--pill);color:var(--pill-text);border-radius:16px;padding:14px}
+.hit+.hit{margin-top:8px}
+.hit strong{display:block;font-size:20px;font-weight:800}
+.hit span{display:block;font-size:15px}
+.miss{background:var(--muted);border-radius:16px;padding:14px;font-size:15px}
+.groups{margin-top:18px}
+.group{background:var(--muted);border-radius:16px}
+.group+.group{margin-top:10px}
+.group summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:44px;padding:12px 14px;cursor:pointer;font-size:16px;font-weight:800;list-style:none}
+.group summary::-webkit-details-marker{display:none}
+.group summary::after{content:'▾';margin-left:auto;font-size:15px}
+.group[open] summary::after{content:'▴'}
+.group summary .cnt{font-size:15px;font-weight:600;color:var(--sub)}
+.group .lec{display:block;width:100%;font-size:15px;font-weight:600;color:var(--sub)}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;padding:0 14px 14px}
+.names li{background:var(--card);border-radius:10px;padding:6px 4px;text-align:center;font-size:15px}
+.names li.me{outline:2px solid var(--accent);font-weight:800}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (forced-colors:active){
+  .tab,.chip,.btn-call,.btn-map,.btn-link,.search button{border:1px solid ButtonText}
+  .tab[aria-selected="true"]{outline:2px solid Highlight}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <header class="hero" id="hero"></header>
+  <section class="cards" id="cards" aria-label="요약 안내"></section>
+  <nav><div class="tabs" id="tabs" role="tablist" aria-label="안내 메뉴"></div></nav>
+  <div id="panels"></div>
+</main>
+<noscript><p style="padding:16px">이 페이지는 JavaScript가 필요합니다.</p></noscript>
+<script>
+/* ===================== 행사 데이터: 이 객체만 고치면 됩니다 ===================== */
+var EVENT = {
+  theme: { grad1: '#7FD8D0', grad2: '#C9B8E8', grad3: '#F3C6D8', accent: '' },
+  hero: {
+    badge: '',                     /* 주최 기관 (자료에 정식 명칭 없음 → 채워 주세요) */
+    title: '2026 고등학교 3학년 담당교사 대입역량강화 연수',
+    subtitle: '',                  /* 한 줄 슬로건 */
+    info: [
+      { label: '일시', value: '2026. 2. 23.(월) ~ 2. 25.(수)', note: '권역별 1박 2일 · 숙박형' },
+      { label: '장소', value: '스카이베이(강릉)', note: '' },
+      { label: '대상', value: '', note: '' }
+    ]
+  },
+  cards: [
+    { title: '권역별 일정', lines: ['영동권역 2. 23.(월) ~ 2. 24.(화)', '영서권역 2. 24.(화) ~ 2. 25.(수)', '두 권역 프로그램 동일 · 1일차 12:30 등록'], phone: '', wide: true },
+    { title: '집결 안내', lines: [], phone: '' },
+    { title: '준비물', lines: [], phone: '' },
+    { title: '문의 담당자', lines: [], phone: '' }
+  ],
+  tabs: [
+    { id: 'schedule', label: '일정표' },
+    { id: 'roster', label: '분반 명단' },
+    { id: 'notice', label: '안내사항', items: [
+      { title: '분반 운영', text: '1일차 16:40 분반은 [분반1] 초년차(주니어) / [분반2] 다년차(시니어)로 운영하며, 신청에 따라 인원을 조정합니다.' },
+      { title: '방 배정', text: '1일차 16:10 ~ 16:40에 방 배정 및 분반 안내가 있습니다.' },
+      { title: '기념품', text: '2일차에 기념품(강원진학지원센터 연필꽂이)을 배부할 예정입니다.' }
+    ] },
+    { id: 'location', label: '오시는 길', items: [] },
+    { id: 'stay', label: '숙소', items: [] },
+    { id: 'contact', label: '문의', items: [] }
+  ],
+  /* 분반 명단: 개인정보 보호를 위해 실명은 넣지 않고 [마스킹 이름, 이름 확인값]만 둡니다.
+     이름 확인값 = rosterHash('실명') (아래 코드의 함수, 공백 제거 후 계산). 명단이 바뀌면 브라우저 콘솔에서
+     rosterHash('홍길동') 으로 값을 구해 바꾸거나, 엑셀 명단을 다시 보내 변환을 요청하세요. */
+  roster: {
+    title: '분반 명단',
+    intro: '본인 이름(실명)을 입력하면 배정된 분반을 알려 드립니다. 명단은 개인정보 보호를 위해 이름 일부를 가려 표시합니다.',
+    groups: [
+      { name: '1분반', lecture: '3학년 담임 한해 살이', speaker: '사대부고 윤상혁', members: [
+        ['강○○','1rctp5znftr'], ['김○○','17nnreb8l5i'], ['김○○','221a8gexxta'], ['김○○','1pyy040zcbr'],
+        ['남○○','5ytnuphyt3'], ['노○○','tttbq9e04p'], ['도○○','1zyhsxhqvl5'], ['류○○','8aqckgifz7'],
+        ['문○○','28yvr97nvb9'], ['박○○','jlgyhf9dkm'], ['박○○','1mewn9q47rv'], ['박○○','2flqgxfq24s'],
+        ['배○○','2dvbasf9n2u'], ['서○○','22zy153qkiz'], ['서○○','jlsvz9vx9p'], ['성○○','bixhftgvld'],
+        ['손○○','2fqxivtvyrf'], ['송○○','xvzae2x8db'], ['신○○','upp76jwmbl'], ['신○○','1i06slu3x1h'],
+        ['안○○','2fh4q5t5gv6'], ['양○○','1zrdwbtzyt4'], ['엄○○','ugjl6j7xx2'], ['오○○','1myyhkom4vv'],
+        ['오○○','1q2i48xz3mv'], ['우○○','nyzeilbvlv'], ['원○○','cxrw5dwunu'], ['유○○','2e9375pvg2j'],
+        ['윤○○','dxc7yq097t'], ['윤○○','jdrkp4enhc'], ['이○○','2ef2mfgoz9i'], ['이○○','10h8ccpwen8'],
+        ['이○○','2ekmvspk1gv'], ['이○○','p3sy8w55pk'], ['이○○','3jrruk1qma'], ['이○○','optrq41wdw'],
+        ['이○○','sxih7ihpo9'], ['이○○','2c9jujbh2ec'], ['임○○','62hbwrlmtb'], ['장○○','1kabd0ub24t'],
+        ['전○○','f1djf1bnrc'], ['정○○','gjp6hp3a9h'], ['정○○','fovpvdmjcd'], ['정○○','1j9fun9srxj'],
+        ['조○○','1i5u906imr8'], ['조○○','8a305hngy3'], ['차○○','3zpgwtkr'], ['최○○','1o4nkmrjsks'],
+        ['최○○','1zeznlrl7rp'], ['한○○','ha320uzbaw']
+      ] },
+      { name: '2분반', lecture: '계획, 수행, 기록을 잇는 탐구기반 진학지도', speaker: '강릉여고 이민호', members: [
+        ['고○○','2fxr1xac3ns'], ['구○○','tr5yg7e0ja'], ['권○○','1ttpnfza0ig'], ['김○○','9awyvd228v'],
+        ['김○○','22q5oa4a5er'], ['김○○','d93sqod359'], ['김○○','166zdrwdo4s'], ['김○○','1crqv0pm8df'],
+        ['나○○','25d9dewl9v7'], ['도○○','pg5s04m86e'], ['마○○','1r2cqi7z1fh'], ['문○○','1inf888jfah'],
+        ['박○○','mzaqzh8hzs'], ['박○○','27nzb7lk3w5'], ['박○○','1p0sevwfd38'], ['박○○','1ie6yr0cai3'],
+        ['백○○','3s2i3eoohr'], ['서○○','14ahiocizau'], ['성○○','2dbc8oscz2'], ['손○○','h5fy704qma'],
+        ['송○○','1um8c5iyrpr'], ['신○○','fvukuhyilm'], ['안○○','15qtj2t4t67'], ['양○○','j4noulvihs'],
+        ['오○○','1maiw4wuk5b'], ['우○○','26mofueo1eq'], ['유○○','15mp0rhqy6m'], ['유○○','r2xoal8f00'],
+        ['윤○○','1if2ycm6ywj'], ['이○○','nhpy63gjel'], ['이○○','gd4nyfwp3m'], ['이○○','3vo4hzdm7z'],
+        ['이○○','1ixx3z8a2gh'], ['이○○','jczs7o1apk'], ['이○○','641n9ag6gi'], ['이○○','1viljp5bs7w'],
+        ['이○○','xg2xp6nv24'], ['이○○','ymdskc26dd'], ['이○○','n1o3lxm0en'], ['이○○','25h5u52p1ld'],
+        ['임○○','ger5tnsriq'], ['장○○','1obzv6sajq9'], ['전○○','1noyb736kat'], ['정○○','yajymg95d9'],
+        ['정○○','hycdkseyox'], ['조○○','1mj0ozs7q8y'], ['주○○','9m99btbjwz'], ['최○○','1eey8wkhq8z'],
+        ['최○○','u95otq4mpt'], ['한○○','mburnnk7de']
+      ] },
+      { name: '3분반', lecture: '진학상담 시작하기', speaker: '김화고 민경인', members: [
+        ['권○○','zlcrhg9i79'], ['길○○','25gu66gmekt'], ['김○○','1wlbk1o9kr9'], ['김○○','dv6befan57'],
+        ['김○○','2aytvrev08a'], ['김○○','20mu9k25t8h'], ['김○○','puse9v72p5'], ['김○○','1rf62vlw1w8'],
+        ['남○○','pv7748x1bg'], ['노○○','wtd9gtgf3r'], ['류○○','17iysq9ctxt'], ['문○○','180n3anjh8e'],
+        ['박○○','1085dw2gzbs'], ['박○○','1d3lkkbz19h'], ['박○○','1jm6g1nz5vo'], ['배○○','25fyburmu7g'],
+        ['서○○','1x84hgr8bki'], ['서○○','1t2lh91bfwa'], ['설○○','31179g4jbu'], ['송○○','nx0ogg577t'],
+        ['신○○','bzak1y4slp'], ['안○○','280efy6s522'], ['양○○','1hww4j330ne'], ['오○○','2cvdy87yzm9'],
+        ['오○○','1dgw1o4fhr1'], ['유○○','2gn59b1ikse'], ['유○○','dhcpt9f3bh'], ['윤○○','1nenf3kdxcy'],
+        ['윤○○','2bn6tw2t5qd'], ['이○','1rd2cymde8b'], ['이○○','1v850icuf7r'], ['이○○','1of1rzkpcmm'],
+        ['이○○','vj7i0yxxiq'], ['이○○','f7i64w37qx'], ['이○○','26l55yb24bi'], ['이○○','p1bx2ixnos'],
+        ['이○○','29u3co5qwgn'], ['이○○','93hcrs9j0g'], ['이○○','i5lhbazjgr'], ['이○○','1qsf5cahjho'],
+        ['임○○','2dzexntwx8j'], ['장○○','13l85343nti'], ['전○○','1nr39pjpm2w'], ['정○○','l7kzv4shrl'],
+        ['정○○','3k4jurcu7i'], ['조○○','1c62k5uiyrq'], ['주○○','60tkvmxlit'], ['최○○','27flaha0gvn'],
+        ['최○○','rqvh0n3ox9'], ['한○○','1ziwxj4xed9']
+      ] },
+      { name: '4분반', lecture: '진학 상담 한걸음 더 들어가기', speaker: '춘천고 이민영', members: [
+        ['김○○','vdj94c3319'], ['남○○','vzv1yxshv6'], ['노○○','f4s53e2128'], ['류○○','1z8mhb6dgsy'],
+        ['문○○','1dvhw7ekz0i'], ['민○○','x0dq9jowko'], ['박○○','1nfm1vj0mqa'], ['박○○','1xqc3myhhrs'],
+        ['박○○','1qt5u2zr8t0'], ['박○○','45hbocgs05'], ['박○○','xloxda340f'], ['백○○','1b3idvxenwx'],
+        ['서○○','2bhevr33ril'], ['서○○','ec2s0h1zlq'], ['석○○','177qjaupgio'], ['손○○','29izb0aogur'],
+        ['송○○','1i218iqr98z'], ['송○○','h56d6canvp'], ['신○○','8bo0ym1eft'], ['신○○','fnb01pftr4'],
+        ['안○○','1tfjmmyvtt4'], ['양○○','1akbojkc4e9'], ['엄○○','2c6ahvyqzil'], ['오○○','vxh6cbp739'],
+        ['우○○','146qtq3tgcl'], ['원○○','r3nc54jpeq'], ['유○○','zi9cs83ge5'], ['윤○○','caoxhidtwj'],
+        ['윤○○','145vapcjc0q'], ['이○○','fybs0wffu5'], ['이○○','1sjcoicjw5v'], ['이○○','u8b1u04bxk'],
+        ['이○○','1fplbah860a'], ['이○○','13gj8il6gb3'], ['이○○','12478uqsldj'], ['이○○','1tkteavqh9k'],
+        ['이○○','1dslttvy5k'], ['이○○','1xjp8nebyfk'], ['이○○','1zasf67foes'], ['임○○','10pvz32m067'],
+        ['장○○','187tjt5pica'], ['전○○','1ht2752c0x'], ['정○○','xzcqpsh06n'], ['정○○','w78dpfck1g'],
+        ['정○○','1klz60tuxlt'], ['조○○','1mz53pffqjh'], ['차○○','5i5anzs7y8'], ['최○○','1ktfqt5ubv9'],
+        ['최○○','1z2ahz1el49'], ['한○○','r1hywq7j4t']
+      ] }
+    ]
+  },
+  schedule: [
+    { day: 1, date: '영동 2. 23.(월) · 영서 2. 24.(화)', iso: ['2026-02-23', '2026-02-24'], items: [
+      { time: '12:30 ~ 12:50 (20분)', title: '등록', subtitle: '', desc: '', map: { place: '스카이베이(강릉)', url: '' } },
+      { time: '12:50 ~ 13:00 (10분)', title: '여는 말씀', subtitle: '중등교육과', desc: '', map: null },
+      { time: '13:00 ~ 14:30 (90분)', title: '2026학년도 진학 결과 시사점 / 2027학년도 대입전형 안내', subtitle: '강원진학지원센터 입시분석팀 / 전형분석팀', desc: '대성고 고준희, 춘천고 강성욱', map: null },
+      { time: '14:30 ~ 14:40 (10분)', title: '소통의 시간', subtitle: '', desc: '', map: null },
+      { time: '14:40 ~ 16:10 (90분)', title: '학생부종합전형 평가의 실제 및 지도 방안', subtitle: '전북진학지원센터', desc: '대입지원관 장한별', map: null },
+      { time: '16:10 ~ 16:40 (30분)', title: '방 배정 및 분반 안내', subtitle: '', desc: '', map: null },
+      { time: '16:40 ~ 18:10 (90분)', title: '분반 운영', subtitle: '[분반1] 초년차(주니어) / [분반2] 다년차(시니어) · 신청에 따라 인원 조정',
+        link: { tab: 'roster', text: '내 분반 찾기' },
+        desc: '· 3학년 담임 한해 살이 (사대부고 윤상혁)\n· 계획, 수행, 기록을 잇는 탐구기반 진학지도 (강릉여고 이민호)\n· 진학상담 시작하기 (김화고 민경인)\n· 진학 상담 한걸음 더 들어가기 (춘천고 이민영)', map: null },
+      { time: '18:10 ~ 19:10 (60분)', title: '저녁식사', subtitle: '', desc: '', map: null },
+      { time: '19:10 ~ 21:10 (120분)', title: '2026학년도 진학지도를 위한 지역 및 학교별 협의회', subtitle: '각급 학교', desc: '', map: null }
+    ] },
+    { day: 2, date: '영동 2. 24.(화) · 영서 2. 25.(수)', iso: ['2026-02-24', '2026-02-25'], items: [
+      { time: '~ 09:00', title: '조식 및 연수 준비', subtitle: '', desc: '', map: null },
+      { time: '09:00 ~ 10:30 (90분)', title: '2026학년도 대입 진학지도 사례공유', subtitle: '양양고 / 홍천고', desc: '양양고 이재호, 홍천고 김유순', map: null },
+      { time: '10:30 ~ 10:40 (10분)', title: '소통의 시간', subtitle: '', desc: '', map: null },
+      { time: '10:40 ~ 12:10 (90분)', title: '2026학년도 대입 결과로 바라보는 2027 대입 진학', subtitle: '서울과학기술대학교', desc: '입학사정관 정청교', map: null },
+      { time: '12:10 ~ (10분)', title: '닫는 말씀', subtitle: '중등교육과', desc: '', map: null }
+    ] }
+  ]
+};
+/* ============================ 아래는 수정하지 않아도 됩니다 ============================ */
+/* 이름 확인값 계산(공백 제거 후 해시). 콘솔에서 rosterHash('홍길동') 으로 새 값을 구할 수 있습니다. */
+function norm(s) { s = String(s || '').replace(/\s+/g, ''); return s.normalize ? s.normalize('NFC') : s; }
+function rosterHash(name) {
+  var str = 'roster|' + norm(name), h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+(function () {
+  'use strict';
+  var PLACEHOLDER = '추후 안내 예정';
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function has(v) { return typeof v === 'string' ? v.replace(/\s/g, '') !== '' : !!v; }
+  function safeUrl(u) { return /^https:\/\//i.test(u || '') ? u : ''; }
+  function telHref(p) { return 'tel:' + String(p).replace(/[^0-9+]/g, ''); }
+
+  /* 테마 */
+  var t = EVENT.theme || {}, rs = document.documentElement.style;
+  if (has(t.grad1)) rs.setProperty('--grad-1', t.grad1);
+  if (has(t.grad2)) rs.setProperty('--grad-2', t.grad2);
+  if (has(t.grad3)) rs.setProperty('--grad-3', t.grad3);
+  if (has(t.accent)) rs.setProperty('--accent', t.accent);
+
+  /* ① 히어로 */
+  var h = EVENT.hero || {}, hero = document.getElementById('hero');
+  if (has(h.badge)) hero.appendChild(el('span', 'badge', h.badge));
+  hero.appendChild(el('h1', '', has(h.title) ? h.title : '행사명'));
+  if (has(h.subtitle)) hero.appendChild(el('p', 'subtitle', h.subtitle));
+  if (h.info && h.info.length) {
+    var dl = el('dl', 'info');
+    h.info.forEach(function (r) {
+      dl.appendChild(el('dt', '', r.label));
+      var dd = el('dd');
+      if (has(r.value)) dd.appendChild(document.createTextNode(r.value));
+      else dd.appendChild(el('em', 'placeholder', PLACEHOLDER));
+      if (has(r.note)) dd.appendChild(el('span', 'note', r.note));
+      dl.appendChild(dd);
+    });
+    hero.appendChild(dl);
+  }
+  if (has(h.title)) document.title = h.title;
+
+  /* ② 요약 카드 */
+  var cards = document.getElementById('cards');
+  (EVENT.cards || []).forEach(function (c, i) {
+    var card = el('article', 'card' + (c.wide || i === 0 ? ' wide' : ''));
+    card.appendChild(el('h2', '', c.title));
+    var lines = (c.lines || []).filter(has);
+    if (lines.length) lines.forEach(function (l, j) { card.appendChild(el('p', j === 0 ? 'strong' : '', l)); });
+    else card.appendChild(el('p', 'placeholder', PLACEHOLDER));
+    card.appendChild(el('div', 'spacer'));
+    if (has(c.phone)) {
+      var a = el('a', 'btn-call', '📞 전화하기');
+      a.href = telHref(c.phone);
+      a.setAttribute('aria-label', c.title + ' ' + (lines[0] || '') + '에게 전화하기 (' + c.phone + ')');
+      card.appendChild(a);
+    }
+    cards.appendChild(card);
+  });
+  if (!cards.children.length) cards.hidden = true;
+
+  /* 진행 중 판정 */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var now = new Date();
+  var todayIso = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  var nowMin = now.getHours() * 60 + now.getMinutes();
+  function range(time) {
+    var m = String(time).match(/(\d{1,2}):(\d{2})\s*~\s*(?:(\d{1,2}):(\d{2}))?/);
+    if (!m) return null;
+    var s = +m[1] * 60 + +m[2], e;
+    if (m[3]) e = +m[3] * 60 + +m[4];
+    else { var d = String(time).match(/\((\d+)\s*분\)/); if (!d) return null; e = s + +d[1]; }
+    return [s, e];
+  }
+
+  /* ③ 탭 + 패널 */
+  var tabsBox = document.getElementById('tabs'), panelsBox = document.getElementById('panels');
+  var tabs = EVENT.tabs || [], tabEls = [], panelEls = [];
+  tabs.forEach(function (tb, i) {
+    var b = el('button', 'tab', tb.label);
+    b.type = 'button'; b.id = 'tab-' + tb.id;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', 'panel-' + tb.id);
+    b.setAttribute('aria-selected', 'false');
+    b.tabIndex = -1;
+    b.addEventListener('click', function () { select(i, true, true); });
+    tabsBox.appendChild(b); tabEls.push(b);
+    var p = el('section', 'panel');
+    p.id = 'panel-' + tb.id;
+    p.setAttribute('role', 'tabpanel');
+    p.setAttribute('aria-labelledby', b.id);
+    p.tabIndex = 0; p.hidden = true;
+    if (tb.id === 'schedule') renderSchedule(p); else if (tb.id === 'roster') renderRoster(p); else renderList(p, tb);
+    panelsBox.appendChild(p); panelEls.push(p);
+  });
+
+  function renderSchedule(p) {
+    var days = EVENT.schedule || [];
+    p.appendChild(el('h2', 'sr-only', '일정표'));
+    if (!days.length) { renderEmpty(p); return; }
+    if (days.length > 1) {
+      var chips = el('div', 'chips'); chips.setAttribute('aria-label', '일차 이동');
+      chips.setAttribute('role', 'group');
+      days.forEach(function (d, i) {
+        var c = el('button', 'chip', (d.day || i + 1) + '일차');
+        c.type = 'button';
+        c.addEventListener('click', function () {
+          var target = document.getElementById('day-' + i);
+          var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+          try { target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (e) { target.scrollIntoView(true); }
+        });
+        chips.appendChild(c);
+      });
+      p.appendChild(chips);
+    }
+    days.forEach(function (d, i) {
+      var sec = el('section', 'day'); sec.id = 'day-' + i;
+      var head = el('div', 'day-head');
+      var h3 = el('h3', '', (d.day || i + 1) + '일차 일정'); h3.id = 'day-title-' + i;
+      sec.setAttribute('aria-labelledby', h3.id);
+      head.appendChild(h3);
+      if (has(d.date)) head.appendChild(el('span', 'date-pill', d.date));
+      sec.appendChild(head);
+      var isToday = (d.iso ? [].concat(d.iso) : []).indexOf(todayIso) > -1;
+      var ul = el('ul', 'items');
+      (d.items || []).forEach(function (it) {
+        var li = el('li'), box = el('article', 'item');
+        if (has(it.time)) box.appendChild(el('span', 'time', it.time));
+        var r = isToday ? range(it.time) : null;
+        if (r && nowMin >= r[0] && nowMin < r[1]) { box.className += ' is-now'; box.appendChild(el('span', 'now', '진행 중')); }
+        box.appendChild(el('h4', '', it.title));
+        if (has(it.subtitle)) box.appendChild(el('p', 'sub', it.subtitle));
+        if (has(it.desc)) box.appendChild(el('p', 'desc', it.desc));
+        if (it.map && has(it.map.place)) {
+          var m = el('div', 'map');
+          m.appendChild(el('p', '', '📍 ' + it.map.place));
+          var a = el('a', 'btn-map', '네이버 지도에서 보기');
+          a.href = safeUrl(it.map.url) || ('https://map.naver.com/p/search/' + encodeURIComponent(it.map.place));
+          a.target = '_blank'; a.rel = 'noopener';
+          a.setAttribute('aria-label', it.map.place + ' 네이버 지도에서 보기 (새 창)');
+          m.appendChild(a); box.appendChild(m);
+        }
+        if (it.link && has(it.link.tab)) {
+          var lk = el('a', 'btn-link', it.link.text || '바로가기');
+          lk.href = '#' + it.link.tab;
+          box.appendChild(lk);
+        }
+        li.appendChild(box); ul.appendChild(li);
+      });
+      sec.appendChild(ul); p.appendChild(sec);
+    });
+  }
+  function renderRoster(p) {
+    var R = EVENT.roster || {}, groups = R.groups || [];
+    p.appendChild(el('h2', 'sr-only', R.title || '분반 명단'));
+    if (!groups.length) { renderEmpty(p); return; }
+    if (has(R.intro)) p.appendChild(el('p', 'r-intro', R.intro));
+    var form = el('form', 'search-form'); form.setAttribute('role', 'search');
+    var lab = el('label', 'r-label', '내 분반 찾기'); lab.htmlFor = 'roster-q';
+    var row = el('div', 'search');
+    var inp = el('input'); inp.id = 'roster-q'; inp.type = 'search'; inp.name = 'q';
+    inp.setAttribute('autocomplete', 'off'); inp.setAttribute('enterkeyhint', 'search');
+    inp.placeholder = '이름 입력 (예: 홍길동)'; inp.maxLength = 20;
+    var btn = el('button', '', '찾기'); btn.type = 'submit';
+    row.appendChild(inp); row.appendChild(btn);
+    form.appendChild(lab); form.appendChild(row);
+    var out = el('div', 'result'); out.id = 'roster-result';
+    out.setAttribute('role', 'status'); out.setAttribute('aria-live', 'polite');
+    p.appendChild(form); p.appendChild(out);
+    var box = el('div', 'groups'), cells = [];
+    groups.forEach(function (g) {
+      var d = el('details', 'group'), sm = el('summary');
+      sm.appendChild(el('span', '', g.name));
+      sm.appendChild(el('span', 'cnt', (g.members || []).length + '명'));
+      if (has(g.lecture)) sm.appendChild(el('span', 'lec', g.lecture + (has(g.speaker) ? ' (' + g.speaker + ')' : '')));
+      d.appendChild(sm);
+      var ul = el('ul', 'names');
+      (g.members || []).forEach(function (m) {
+        var li = el('li', '', m[0]); li.setAttribute('data-h', m[1]);
+        ul.appendChild(li); cells.push(li);
+      });
+      d.appendChild(ul); box.appendChild(d);
+    });
+    p.appendChild(box);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      while (out.firstChild) out.removeChild(out.firstChild);
+      cells.forEach(function (c) { c.className = ''; });
+      var q = norm(inp.value);
+      if (!q) { out.appendChild(el('p', 'miss', '이름을 입력해 주세요.')); inp.focus(); return; }
+      var hv = rosterHash(q), found = 0;
+      groups.forEach(function (g, gi) {
+        (g.members || []).forEach(function (m) {
+          if (m[1] !== hv) return;
+          found++;
+          var hit = el('div', 'hit');
+          hit.appendChild(el('span', '', q + ' 선생님의 분반은'));
+          hit.appendChild(el('strong', '', g.name + ' 입니다'));
+          if (has(g.lecture)) hit.appendChild(el('span', '', '강의: ' + g.lecture + (has(g.speaker) ? ' (' + g.speaker + ')' : '')));
+          out.appendChild(hit);
+          var d = box.children[gi]; d.open = true;
+          var cs = d.querySelectorAll('li');
+          for (var k = 0; k < cs.length; k++) if (cs[k].getAttribute('data-h') === hv) cs[k].className = 'me';
+        });
+      });
+      if (!found) out.appendChild(el('p', 'miss', '‘' + q + '’ 이름을 명단에서 찾지 못했습니다. 띄어쓰기 없이 실명을 다시 입력하거나 운영 담당자에게 문의해 주세요.'));
+    });
+  }
+  function renderEmpty(p) {
+    var e = el('div', 'empty');
+    var ic = el('span', 'icon', '🗓️'); ic.setAttribute('aria-hidden', 'true');
+    e.appendChild(ic); e.appendChild(el('p', '', '곧 안내될 예정입니다'));
+    p.appendChild(e);
+  }
+  function renderList(p, tb) {
+    p.appendChild(el('h2', 'sr-only', tb.label));
+    var items = (tb.items || []).filter(function (x) { return x && (typeof x === 'string' ? has(x) : has(x.title) || has(x.text)); });
+    if (!items.length) { renderEmpty(p); return; }
+    var ul = el('ul', 'list');
+    items.forEach(function (x) {
+      var li = el('li');
+      if (typeof x === 'string') li.textContent = x;
+      else {
+        if (has(x.title)) li.appendChild(el('strong', '', x.title));
+        if (has(x.text)) li.appendChild(el('span', '', x.text));
+        if (has(x.phone)) {
+          var a = el('a', 'btn-call', '📞 전화하기'); a.href = telHref(x.phone);
+          a.setAttribute('aria-label', (x.title || '') + '에게 전화하기 (' + x.phone + ')');
+          li.appendChild(document.createElement('br')); li.appendChild(a);
+        }
+      }
+      ul.appendChild(li);
+    });
+    p.appendChild(ul);
+  }
+
+  /* 탭 선택 + 해시 */
+  var current = -1;
+  function select(i, focus, updateHash) {
+    if (i < 0 || i >= tabEls.length) return;
+    tabEls.forEach(function (b, j) {
+      var on = j === i;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      panelEls[j].hidden = !on;
+    });
+    current = i;
+    if (focus) tabEls[i].focus();
+    var b = tabEls[i], box = tabsBox;
+    var left = b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2;
+    if (box.scrollTo) { try { box.scrollTo({ left: left, behavior: 'auto' }); } catch (e) { box.scrollLeft = left; } }
+    else box.scrollLeft = left;
+    if (updateHash) {
+      var hash = '#' + tabs[i].id;
+      if (location.hash !== hash) {
+        try { history.replaceState(null, '', hash); } catch (e) { location.hash = hash; }
+      }
+    }
+  }
+  function indexFromHash() {
+    var id = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    for (var i = 0; i < tabs.length; i++) if (tabs[i].id === id) return i;
+    return 0;
+  }
+  tabsBox.addEventListener('keydown', function (e) {
+    var k = e.key, n = tabEls.length, i = current;
+    if (k === 'ArrowRight' || k === 'Right') i = (current + 1) % n;
+    else if (k === 'ArrowLeft' || k === 'Left') i = (current - 1 + n) % n;
+    else if (k === 'Home') i = 0;
+    else if (k === 'End') i = n - 1;
+    else return;
+    e.preventDefault(); select(i, true, true);
+  });
+  window.addEventListener('hashchange', function () { var i = indexFromHash(); if (i !== current) select(i, false, false); });
+  if (tabEls.length) select(indexFromHash(), false, false); else tabsBox.parentNode.hidden = true;
+})();
+</script>
+</body>
+</html>
